@@ -6,9 +6,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "TZ=UTC vite",
+    "dev": "TZ=UTC node --env-file-if-exists=.env node_modules/vite/bin/vite.js",
     "build": "vite build",
-    "start": "TZ=UTC node dist/server/node.js",
+    "start": "TZ=UTC node --env-file-if-exists=.env dist/server/node.js",
     "db": "psql chef_sara"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "@picocss/pico": "^2.1.1",
     "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.5",
+    "arctic": "^3.7.0",
     "hono": "^4.13.23",
     "postgres": "^4.2.0",
     "solid-js": "^2.0.5"

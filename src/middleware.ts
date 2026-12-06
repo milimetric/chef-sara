@@ -1,6 +1,8 @@
 import type { StartMiddleware } from '@solidjs/vite-plugin';
 import { Hono } from 'hono';
 import { sql } from './server/db';
+import { sessionUser } from './server/auth';
+import { auth } from './server/auth-routes';
 
 type Env = { Bindings: { next: () => Promise<Response> } };
 
@@ -18,13 +20,21 @@ api.get('/stored-images/instance/:id', async (c) => {
   });
 });
 
+api.route('/auth', auth);
+
 // Anything Hono doesn't route goes on to Solid (pages, server functions).
 api.notFound((c) => c.env.next());
 
-// This site is private: tell every crawler, on every response (pages, images,
-// robots.txt too), not to index or follow anything.
+const sessionToken = (request: Request) =>
+  /(?:^|;\s*)session=([^;]+)/.exec(request.headers.get('cookie') ?? '')?.[1];
+
 export default (async (event, next) => {
+  // who's signed in, for pages and server functions (see currentUser())
+  (event.locals as { user?: string | null }).user = await sessionUser(sessionToken(event.request));
+
   const response = await api.fetch(event.request, { next });
+  // This site is private: tell every crawler, on every response, not to
+  // index or follow anything.
   response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, noimageindex');
   return response;
 }) satisfies StartMiddleware;

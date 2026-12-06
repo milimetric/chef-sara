@@ -14,6 +14,11 @@
   --pico-primary: var(--leaf-bright);
   --pico-primary-hover: var(--leaf);
   --pico-primary-underline: transparent;
+  --pico-primary-background: var(--leaf);
+  --pico-primary-border: var(--leaf);
+  --pico-primary-hover-background: var(--leaf-dark);
+  --pico-primary-hover-border: var(--leaf-dark);
+  --pico-primary-focus: rgb(95 159 48 / .35);
   --pico-card-background-color: #fff;
   --pico-card-box-shadow: 0 1px 3px rgb(40 76 0 / .12);
   --pico-border-radius: 3px;
@@ -62,7 +67,32 @@ html { scrollbar-gutter: stable; }
   border-bottom: 1px solid var(--stone-edge);
   margin-bottom: calc(var(--pico-spacing) * 1.5);
 }
-.search-bar .container { display: flex; justify-content: flex-end; padding-block: .5rem; }
+.search-bar .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-block: .5rem;
+}
+.user-menu { display: flex; align-items: center; gap: 1rem; font-size: .9rem; }
+.user-menu .who { color: var(--pico-muted-color); }
+.user-menu form { margin: 0; }
+/* a button that looks like the links next to it */
+button.link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pico-primary);
+  font: inherit;
+  text-decoration: underline;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+button.link:hover { color: var(--pico-primary-hover); }
+.notice { padding: .5rem .75rem; border-left: 4px solid var(--leaf-bright); background: var(--leaf-pale); }
+.notice.error { border-color: #b5562b; background: #fbeee6; }
 .search-bar search { width: min(100%, 24rem); }
 .search-box { position: relative; margin: 0; }
 /* the browser's own clear button, in leaf green */
@@ -206,3 +236,24 @@ article > header { background: linear-gradient(#f3f4ef, var(--stone)); }
   font-weight: bold;
 }
 .steps { white-space: pre-line; }
+.edit-link { float: right; }
+
+/* the edit form */
+.edit-recipe .serves { display: flex; align-items: center; gap: .5rem; }
+.edit-recipe .serves input { width: 6rem; margin: 0; }
+.edit-recipe .serves legend { margin-bottom: .25rem; }
+.edit-recipe textarea { font-family: inherit; }
+.edit-recipe .actions { display: flex; align-items: center; gap: 1.5rem; }
+.edit-recipe .actions button { width: auto; margin: 0; }
+
+/* the cooking log, under a recipe */
+.cookings { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--stone-edge); }
+.cooking { margin: 0 0 1.5rem; padding: 0; box-shadow: none; background: none; }
+.cooking p { margin-bottom: .5rem; white-space: pre-line; }
+.cooking img { display: block; max-width: min(100%, 36rem); border-radius: var(--pico-border-radius); }
+.cook-it textarea { font-family: inherit; }
+.cook-it button { width: auto; }
+
+/* "All | Mine" above recipe lists */
+.mine-filter { width: auto; margin-bottom: 1rem; }
+.mine-filter [role=button] { padding: .35rem 1rem; font-size: .9rem; }

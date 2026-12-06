@@ -53,3 +53,21 @@ CREATE TABLE IF NOT EXISTS recipe_tag (
     tag_id     bigint REFERENCES tag(id) ON DELETE CASCADE,
     recipe_id  bigint REFERENCES recipe(id) ON DELETE CASCADE
 );
+
+-- Who can sign in: anyone already here can invite anyone else.
+CREATE TABLE IF NOT EXISTS app_user (
+    email          text PRIMARY KEY CHECK (email = lower(email)),
+    invited_by     text REFERENCES app_user(email) ON DELETE SET NULL ON UPDATE CASCADE,
+    invited_at     timestamptz NOT NULL DEFAULT now(),
+    last_login_at  timestamptz
+);
+
+-- Sign-in sessions. id is the SHA-256 of the cookie's token, so the table
+-- alone can't be used to sign in. Deleting a user signs them out.
+CREATE TABLE IF NOT EXISTS session (
+    id          text PRIMARY KEY,
+    email       text NOT NULL REFERENCES app_user(email) ON DELETE CASCADE ON UPDATE CASCADE,
+    created_at  timestamptz NOT NULL DEFAULT now(),
+    expires_at  timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS session_email ON session (email);

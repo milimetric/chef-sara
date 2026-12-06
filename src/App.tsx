@@ -2,6 +2,7 @@ import { Loading } from 'solid-js';
 import '@picocss/pico/css/pico.min.css';
 import './App.css';
 import SearchBox from './components/SearchBox';
+import UserMenu from './components/UserMenu';
 import { paths, Router } from './router';
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
           </header>
           <div class="search-bar">
             <div class="container">
+              <UserMenu />
               <SearchBox />
             </div>
           </div>
