@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice">
+  <!-- Original artwork: curved grass blades, in the spirit of the old site's header. -->
+  <defs>
+    <linearGradient id="blade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#244a04"/>
+      <stop offset=".45" stop-color="#7db83a"/>
+      <stop offset=".6" stop-color="#9fd25a"/>
+      <stop offset="1" stop-color="#356a0e"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#0f2400" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#0f2400" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0f2400" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1">
+      <stop offset=".55" stop-color="#0f2400" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0f2400" stop-opacity=".55"/>
+    </linearGradient>
+    <path id="b" d="M0 260 C60 160 140 60 240 -20 L390 -20 C290 60 210 160 150 260 Z" fill="url(#blade)"/>
+  </defs>
+  <rect width="1200" height="240" fill="#1b3a02"/>
+  <use href="#b" x="-230"/>
+  <use href="#b" x="-70"/>
+  <use href="#b" x="90"/>
+  <use href="#b" x="250"/>
+  <use href="#b" x="410"/>
+  <use href="#b" x="570"/>
+  <use href="#b" x="730"/>
+  <use href="#b" x="890"/>
+  <use href="#b" x="1050"/>
+  <rect width="1200" height="240" fill="url(#shade)"/>
+  <rect width="1200" height="240" fill="url(#floor)"/>
+</svg>

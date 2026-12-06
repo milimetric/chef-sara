@@ -1,0 +1,27 @@
+{
+  "name": "chef-sara",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "TZ=UTC vite",
+    "build": "vite build",
+    "start": "TZ=UTC node dist/server/node.js",
+    "db": "psql chef_sara"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@picocss/pico": "^2.1.1",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.5",
+    "hono": "^4.13.23",
+    "postgres": "^4.2.0",
+    "solid-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "vite": "^8.4.1"
+  }
+}
