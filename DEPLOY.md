@@ -54,13 +54,16 @@ Note the droplet's IPv4 address. Then add to `~/.ssh/config` on your computer:
         User deploy
         IdentityFile ~/.ssh/id_chef_sara_sk
         IdentitiesOnly yes
+        # talk to the YubiKey directly: an agent can't ask for the PIN
+        # ("agent refused operation")
+        IdentityAgent none
         # one touch per 10 minutes instead of one per ssh/scp in the scripts
         ControlMaster auto
         ControlPath ~/.ssh/cm-%r@%h:%p
         ControlPersist 10m
 
-For the root steps below (before `deploy` exists) add `-i ~/.ssh/id_chef_sara_sk`
-to `scp`/`ssh`. Each new connection blinks the YubiKey: touch it.
+For the root steps below (before `deploy` exists) pass the same options by hand
+(`$K` below). Each new connection asks for the PIN, then blinks the YubiKey: touch it.
 
 The scripts use `chef-sara` as the ssh host (override with `SERVER=...`).
 
@@ -68,8 +71,9 @@ The scripts use `chef-sara` as the ssh host (override with `SERVER=...`).
 
 From this repo folder:
 
-    scp -i ~/.ssh/id_chef_sara_sk -r deploy root@<droplet ip>:/root/
-    ssh -i ~/.ssh/id_chef_sara_sk root@<droplet ip> bash /root/deploy/setup-server.sh
+    K="-o IdentityAgent=none -o IdentitiesOnly=yes -i $HOME/.ssh/id_chef_sara_sk"
+    scp $K -r deploy root@<droplet ip>:/root/
+    ssh -t $K root@<droplet ip> bash /root/deploy/setup-server.sh
 
 It installs Node 24, PostgreSQL 18, Caddy, a firewall (ssh/80/443 only),
 automatic security updates and 1 GB of swap; creates the `deploy` and
@@ -77,11 +81,9 @@ automatic security updates and 1 GB of swap; creates the `deploy` and
 nightly backup timer and Caddy config; and turns off root and password ssh
 logins. It is safe to rerun (e.g. after changing a file in `deploy/`).
 
-When it finishes, **still in the root session**:
-
-    passwd deploy        # for sudo on the droplet
-
-and **in a new terminal** confirm `ssh chef-sara` works before closing the root session.
+Near the end it asks you to choose a password for `deploy` (sudo asks for it;
+ssh never does). If you missed it, run `passwd deploy` while still root. When it
+finishes, **in a new terminal** confirm `ssh chef-sara` works before closing the root session.
 After this, log in as `deploy` (root ssh is off).
 
 ## 4. DNS (GoDaddy)

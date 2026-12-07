@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-time setup of a fresh Debian 13 (or Ubuntu 24.04) droplet for chef-sara. Run as root,
 # from a copy of this deploy/ folder (see DEPLOY.md):
-#   scp -r deploy root@<ip>:/root/ && ssh root@<ip> bash /root/deploy/setup-server.sh
+#   scp -r deploy root@<ip>:/root/ && ssh -t root@<ip> bash /root/deploy/setup-server.sh
 # Safe to run again.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -95,6 +95,15 @@ ufw allow 80/tcp
 ufw allow 443
 ufw --force enable
 
+echo '== a password for deploy (sudo asks for it; ssh never does)'
+if [ "$(passwd -S deploy | awk '{print $2}')" = P ]; then
+    echo '   already set'
+elif [ -t 0 ]; then
+    until passwd deploy; do :; done
+else
+    echo '   no terminal (run this with ssh -t): set it now, as root, with: passwd deploy' >&2
+fi
+
 echo '== ssh: keys only, no root login'
 cat > /etc/ssh/sshd_config.d/10-chef-sara.conf <<'SSH'
 PermitRootLogin no
@@ -106,9 +115,7 @@ systemctl reload ssh
 
 cat <<'DONE'
 
-Done. Still in this root session:
-        passwd deploy            (a password for deploy's sudo)
-Before closing it, check from your computer, in a new terminal:
+Done. Before closing this root session, check from your computer, in a new terminal:
         ssh deploy@<ip>          (must work: root login is now off)
 Then continue with DEPLOY.md (secrets, deploy the app, load the database).
 DONE
