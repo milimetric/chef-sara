@@ -14,17 +14,35 @@ on 127.0.0.1:3000) → PostgreSQL 18 (local socket). Scripts are in `deploy/`.
 Order matters a little: DNS before the first HTTPS request (step 4), and the
 Google redirect URI before signing in (step 5).
 
-## 1. SSH key (your computer)
+## 1. SSH key on your YubiKey (your computer)
 
-    ls ~/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -C "chef-sara"
-    cat ~/.ssh/id_ed25519.pub        # paste this into DigitalOcean in step 2
+The private key lives on the YubiKey (FIDO2, OpenSSH 8.2+); logging in needs
+the key plugged in, a touch, and its PIN.
+
+    ykman fido access change-pin        # once, if the YubiKey has no FIDO PIN yet (or use Yubico Authenticator)
+    ssh-keygen -t ed25519-sk -O resident -O verify-required \
+        -O application=ssh:chef-sara -C "chef-sara yubikey" -f ~/.ssh/id_chef_sara_sk
+    cat ~/.ssh/id_chef_sara_sk.pub      # starts with sk-ssh-ed25519@openssh.com
+
+- If it says the key type isn't supported, your YubiKey firmware is older than
+  5.2.3: use `-t ecdsa-sk` instead.
+- `-O resident` stores the key on the YubiKey, so on a new computer
+  `cd ~/.ssh && ssh-keygen -K` gets it back (PIN + touch).
+- **Make a backup key**: a second YubiKey (repeat the command with it, as
+  `~/.ssh/id_chef_sara_sk2`), or a plain `ssh-keygen -t ed25519` key kept offline.
+  Add both public keys in step 2. With root and password logins off, a lost
+  YubiKey and no backup means rebuilding the droplet from a database dump.
 
 ## 2. Create the droplet (DigitalOcean)
 
 Create → Droplets:
-- Ubuntu **24.04 (LTS) x64**, Basic, Regular, **$6/mo (1 GB / 25 GB)** is plenty.
+- **Debian 13 x64** (Ubuntu 24.04 also works), Basic, Regular, **$6/mo (1 GB / 25 GB)** is plenty.
 - Region near you (e.g. NYC).
-- Authentication: **SSH Key** → New SSH Key → paste the key from step 1.
+- Authentication: **SSH Key** → New SSH Key → paste the key(s) from step 1.
+  If DigitalOcean rejects the `sk-` key, add a plain ed25519 key here instead,
+  then before step 3 append the YubiKey line to the droplet's
+  `/root/.ssh/authorized_keys` (setup copies that file to `deploy`), and later
+  delete the plain key's line from `/home/deploy/.ssh/authorized_keys`.
 - Optional: enable Monitoring. Optional ($1.20/mo-ish): weekly droplet Backups,
   a second safety net besides the database dumps.
 - Hostname: `chef-sara`.
@@ -34,6 +52,15 @@ Note the droplet's IPv4 address. Then add to `~/.ssh/config` on your computer:
     Host chef-sara
         HostName <droplet ip>
         User deploy
+        IdentityFile ~/.ssh/id_chef_sara_sk
+        IdentitiesOnly yes
+        # one touch per 10 minutes instead of one per ssh/scp in the scripts
+        ControlMaster auto
+        ControlPath ~/.ssh/cm-%r@%h:%p
+        ControlPersist 10m
+
+For the root steps below (before `deploy` exists) add `-i ~/.ssh/id_chef_sara_sk`
+to `scp`/`ssh`. Each new connection blinks the YubiKey: touch it.
 
 The scripts use `chef-sara` as the ssh host (override with `SERVER=...`).
 
@@ -41,8 +68,8 @@ The scripts use `chef-sara` as the ssh host (override with `SERVER=...`).
 
 From this repo folder:
 
-    scp -r deploy root@<droplet ip>:/root/
-    ssh root@<droplet ip> bash /root/deploy/setup-server.sh
+    scp -i ~/.ssh/id_chef_sara_sk -r deploy root@<droplet ip>:/root/
+    ssh -i ~/.ssh/id_chef_sara_sk root@<droplet ip> bash /root/deploy/setup-server.sh
 
 It installs Node 24, PostgreSQL 18, Caddy, a firewall (ssh/80/443 only),
 automatic security updates and 1 GB of swap; creates the `deploy` and

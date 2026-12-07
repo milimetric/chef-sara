@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup of a fresh Ubuntu 24.04 droplet for chef-sara. Run as root,
+# One-time setup of a fresh Debian 13 (or Ubuntu 24.04) droplet for chef-sara. Run as root,
 # from a copy of this deploy/ folder (see DEPLOY.md):
 #   scp -r deploy root@<ip>:/root/ && ssh root@<ip> bash /root/deploy/setup-server.sh
 # Safe to run again.
@@ -11,8 +11,14 @@ echo '== packages'
 timedatectl set-timezone Etc/UTC
 apt-get update
 apt-get -y upgrade
-apt-get install -y curl ca-certificates gnupg ufw unattended-upgrades rsync \
+apt-get install -y sudo curl ca-certificates gnupg ufw unattended-upgrades rsync \
   debian-keyring debian-archive-keyring apt-transport-https
+
+# security updates install themselves (explicit: Debian doesn't always turn this on)
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<'APT'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT
 
 echo '== swap (so npm/vite builds fit in 1 GB of RAM)'
 if [ ! -f /swapfile ]; then
