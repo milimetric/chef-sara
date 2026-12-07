@@ -1,29 +1,29 @@
 /* Nature theme, after the original Chef Sara site: deep greens, pale leaf
    background, serif type, stone-gray title bars, a leaf that greens on hover. */
 :root[data-theme="light"] {
-  --leaf-dark: #284c00;
-  --leaf: #4f711f;
-  --leaf-bright: #5f9f30;
-  --leaf-pale: #edf6e3;
-  --stone: #e6e8e1;
-  --stone-edge: #c8cfbd;
+    --leaf-dark: #284c00;
+    --leaf: #4f711f;
+    --leaf-bright: #5f9f30;
+    --leaf-pale: #edf6e3;
+    --stone: #e6e8e1;
+    --stone-edge: #c8cfbd;
 
-  --pico-font-family: Cochin, Georgia, "Bitstream Vera Serif", "Times New Roman", serif;
-  --pico-color: #444;
-  --pico-background-color: var(--leaf-pale);
-  --pico-primary: var(--leaf-bright);
-  --pico-primary-hover: var(--leaf);
-  --pico-primary-underline: transparent;
-  --pico-primary-background: var(--leaf);
-  --pico-primary-border: var(--leaf);
-  --pico-primary-hover-background: var(--leaf-dark);
-  --pico-primary-hover-border: var(--leaf-dark);
-  --pico-primary-focus: rgb(95 159 48 / .35);
-  --pico-card-background-color: #fff;
-  --pico-card-box-shadow: 0 1px 3px rgb(40 76 0 / .12);
-  --pico-border-radius: 3px;
-  --pico-form-element-focus-color: rgb(95 159 48 / .35);
-  --pico-form-element-active-border-color: var(--leaf-bright);
+    --pico-font-family: Cochin, Georgia, "Bitstream Vera Serif", "Times New Roman", serif;
+    --pico-color: #444;
+    --pico-background-color: var(--leaf-pale);
+    --pico-primary: var(--leaf-bright);
+    --pico-primary-hover: var(--leaf);
+    --pico-primary-underline: transparent;
+    --pico-primary-background: var(--leaf);
+    --pico-primary-border: var(--leaf);
+    --pico-primary-hover-background: var(--leaf-dark);
+    --pico-primary-hover-border: var(--leaf-dark);
+    --pico-primary-focus: rgb(95 159 48 / .35);
+    --pico-card-background-color: #fff;
+    --pico-card-box-shadow: 0 1px 3px rgb(40 76 0 / .12);
+    --pico-border-radius: 3px;
+    --pico-form-element-focus-color: rgb(95 159 48 / .35);
+    --pico-form-element-active-border-color: var(--leaf-bright);
 }
 
 /* always reserve the scrollbar's space, so the layout doesn't shift sideways
@@ -32,63 +32,63 @@ html { scrollbar-gutter: stable; }
 
 /* a leaf icon (original drawing); --leaf-color sets its color */
 .leaf {
-  display: inline-block;
-  width: 1.1rem;
-  height: 1.1rem;
-  background: var(--leaf-color, #a9bf8e);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C9 3 4 9 4 15c0 2 .6 3.6 1.5 4.7L3 22l1.3 1.3 2.6-2.6C8 21.5 9.4 22 11 22c6 0 10-5 9-19zM8.5 18.5l7-8.5-8.5 7c.3-4 3.5-10 11-11-.5 8-5.5 12.5-9.5 12.5z'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: background-color .2s;
+    display: inline-block;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: var(--leaf-color, #a9bf8e);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C9 3 4 9 4 15c0 2 .6 3.6 1.5 4.7L3 22l1.3 1.3 2.6-2.6C8 21.5 9.4 22 11 22c6 0 10-5 9-19zM8.5 18.5l7-8.5-8.5 7c.3-4 3.5-10 11-11-.5 8-5.5 12.5-9.5 12.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: background-color .2s;
 }
 
 /* header: grass-blade banner with the title over it; all of it links home */
 .site-header {
-  background: #1b3a02 url(/banner.svg) center / cover;
-  border-bottom: 4px solid var(--leaf-dark);
-  padding: 0;
+    background: #1b3a02 url(/banner.svg) center / cover;
+    border-bottom: 4px solid var(--leaf-dark);
+    padding: 0;
 }
 .site-header > a { display: block; text-decoration: none; }
 .site-header .container { padding-block: 3.5rem 1rem; }
 .site-header h1 {
-  margin: 20px 0;
-  color: #fff;
-  font-size: clamp(1.4rem, 4vw, 2rem);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 6px rgb(0 0 0 / .45);
+    margin: 20px 0;
+    color: #fff;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 6px rgb(0 0 0 / .45);
 }
 
 /* search: right below the header, and stays in reach while scrolling */
 .search-bar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgb(237 246 227 / .92);
-  backdrop-filter: blur(4px);
-  border-bottom: 1px solid var(--stone-edge);
-  margin-bottom: calc(var(--pico-spacing) * 1.5);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgb(237 246 227 / .92);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid var(--stone-edge);
+    margin-bottom: calc(var(--pico-spacing) * 1.5);
 }
 .search-bar .container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: .5rem 1rem;
-  padding-block: .5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem 1rem;
+    padding-block: .5rem;
 }
 .user-menu { display: flex; align-items: center; gap: 1rem; font-size: .9rem; }
 .user-menu .who { color: var(--pico-muted-color); }
 .user-menu form { margin: 0; }
 /* a button that looks like the links next to it */
 button.link {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--pico-primary);
-  font: inherit;
-  text-decoration: underline;
-  vertical-align: baseline;
-  cursor: pointer;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pico-primary);
+    font: inherit;
+    text-decoration: underline;
+    vertical-align: baseline;
+    cursor: pointer;
 }
 button.link:hover { color: var(--pico-primary-hover); }
 .notice { padding: .5rem .75rem; border-left: 4px solid var(--leaf-bright); background: var(--leaf-pale); }
@@ -97,143 +97,143 @@ button.link:hover { color: var(--pico-primary-hover); }
 .search-box { position: relative; margin: 0; }
 /* the browser's own clear button, in leaf green */
 .search-box input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  width: .9rem;
-  height: .9rem;
-  cursor: pointer;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f711f' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+    -webkit-appearance: none;
+    width: .9rem;
+    height: .9rem;
+    cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f711f' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .search-box input[type=search] {
-  --pico-border-radius: 3px; /* Pico makes search inputs pills */
-  margin: 0;
-  height: 2.4rem;
-  padding-block: .3rem;
-  background-color: #fff;
-  border-color: var(--stone-edge);
+    --pico-border-radius: 3px; /* Pico makes search inputs pills */
+    margin: 0;
+    height: 2.4rem;
+    padding-block: .3rem;
+    background-color: #fff;
+    border-color: var(--stone-edge);
 }
 .search-box ul {
-  position: absolute;
-  top: calc(100% + .25rem);
-  left: 0;
-  right: 0;
-  margin: 0;
-  padding: .25rem;
-  list-style: none;
-  background: #fff;
-  border: 1px solid var(--stone-edge);
-  border-radius: var(--pico-border-radius);
-  box-shadow: 0 6px 16px rgb(40 76 0 / .18);
+    position: absolute;
+    top: calc(100% + .25rem);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: .25rem;
+    list-style: none;
+    background: #fff;
+    border: 1px solid var(--stone-edge);
+    border-radius: var(--pico-border-radius);
+    box-shadow: 0 6px 16px rgb(40 76 0 / .18);
 }
 .search-box li {
-  list-style: none;
-  margin: 0;
-  padding: .3rem .4rem;
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  cursor: pointer;
-  border-radius: var(--pico-border-radius);
-  line-height: 1.25;
+    list-style: none;
+    margin: 0;
+    padding: .3rem .4rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    cursor: pointer;
+    border-radius: var(--pico-border-radius);
+    line-height: 1.25;
 }
 .search-box li[aria-selected=true] { background: var(--leaf-pale); color: var(--leaf-dark); }
 .search-box li img { width: 2.6rem; height: 2rem; object-fit: cover; border-radius: 2px; flex: none; }
 .page-title {
-  color: var(--leaf-dark);
-  font-size: 1.1rem;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+    color: var(--leaf-dark);
+    font-size: 1.1rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
 }
 
 /* the recipe grid */
 .recipe-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: var(--pico-spacing);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--pico-spacing);
 }
 .recipe-card { text-decoration: none; }
 .recipe-card article {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--stone-edge);
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--stone-edge);
 }
 .recipe-card header {
-  margin: 0;
-  padding: .55rem .75rem;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: .5rem;
-  line-height: 1.3;
-  background: linear-gradient(#f3f4ef, var(--stone));
-  border-bottom: 1px solid var(--stone-edge);
+    margin: 0;
+    padding: .55rem .75rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .5rem;
+    line-height: 1.3;
+    background: linear-gradient(#f3f4ef, var(--stone));
+    border-bottom: 1px solid var(--stone-edge);
 }
 /* two-line titles, so every card's image starts at the same height */
 .recipe-card header strong {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 2.6em;
-  color: var(--leaf-dark);
-  font-size: .82rem;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.6em;
+    color: var(--leaf-dark);
+    font-size: .82rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
 }
 .recipe-card:hover .leaf { --leaf-color: var(--leaf-bright); }
 .recipe-card .photo { position: relative; margin-top: auto; }
 .recipe-card img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; display: block; }
 .recipe-card:hover img { filter: brightness(1.05); }
 .recipe-card .views {
-  position: absolute;
-  right: .5rem;
-  bottom: .5rem;
-  padding: .1rem .5rem;
-  border-radius: 1rem;
-  background: rgb(27 58 2 / .82);
-  backdrop-filter: blur(2px);
-  color: #fff;
-  font-size: .75rem;
-  line-height: 1.5;
-  display: flex;
-  align-items: center;
-  gap: .3rem;
+    position: absolute;
+    right: .5rem;
+    bottom: .5rem;
+    padding: .1rem .5rem;
+    border-radius: 1rem;
+    background: rgb(27 58 2 / .82);
+    backdrop-filter: blur(2px);
+    color: #fff;
+    font-size: .75rem;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: .3rem;
 }
 .recipe-card .views svg {
-  width: 1em;
-  height: 1em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 /* the recipe page */
 article > header h2 {
-  margin: 0;
-  color: var(--leaf-dark);
-  letter-spacing: .04em;
-  text-transform: uppercase;
+    margin: 0;
+    color: var(--leaf-dark);
+    letter-spacing: .04em;
+    text-transform: uppercase;
 }
 article > header { background: linear-gradient(#f3f4ef, var(--stone)); }
 .ingredients {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  column-gap: .5rem;
-  padding: 0;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: .5rem;
+    padding: 0;
 }
 .ingredients li { display: contents; list-style: none; }
 .ingredients .amount { font-weight: bold; text-align: right; }
 .ingredients .unit { font-style: italic; }
 .ingredients .heading {
-  display: block;
-  grid-column: 1 / -1;
-  margin-top: .75rem;
-  color: var(--leaf);
-  font-weight: bold;
+    display: block;
+    grid-column: 1 / -1;
+    margin-top: .75rem;
+    color: var(--leaf);
+    font-weight: bold;
 }
 .steps { white-space: pre-line; }
 .edit-link { float: right; }

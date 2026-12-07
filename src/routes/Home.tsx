@@ -6,22 +6,22 @@ import { getRecipes } from '../lib/recipes';
 import { getCurrentUser } from '../lib/users';
 
 export const route = {
-  preload: ({ location }) => {
-    void getCurrentUser();
-    void getRecipes(new URLSearchParams(location.search).has('mine'));
-  },
+    preload: ({ location }) => {
+        void getCurrentUser();
+        void getRecipes(new URLSearchParams(location.search).has('mine'));
+    },
 } satisfies RouteDefinition;
 
 export default function Home() {
-  const [params] = useSearchParams();
-  const recipes = createMemo(() => getRecipes(params.mine !== undefined));
+    const [params] = useSearchParams();
+    const recipes = createMemo(() => getRecipes(params.mine !== undefined));
 
-  return (
-    <>
-      <MineFilter />
-      <div class="recipe-grid">
-        <For each={recipes()}>{(r) => <RecipeCard recipe={r} />}</For>
-      </div>
-    </>
-  );
+    return (
+        <>
+            <MineFilter />
+            <div class="recipe-grid">
+                <For each={recipes()}>{(r) => <RecipeCard recipe={r} />}</For>
+            </div>
+        </>
+    );
 }

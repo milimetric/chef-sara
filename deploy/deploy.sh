@@ -7,11 +7,11 @@ set -euo pipefail
 SERVER=${SERVER:-chef-sara}
 cd "$(dirname "$0")/.."
 tar -cz package.json package-lock.json vite.config.ts tsconfig.json src public db |
-  ssh "$SERVER" 'set -e
-    cd /srv/chef-sara
-    rm -rf next && mkdir next && tar -xz -C next
-    cd next && npm ci --no-audit --no-fund && npm run build && cd ..
-    rm -rf prev; [ -d app ] && mv app prev; mv next app
-    sudo systemctl restart chef-sara
-    sleep 2; systemctl is-active chef-sara'
+    ssh "$SERVER" 'set -e
+        cd /srv/chef-sara
+        rm -rf next && mkdir next && tar -xz -C next
+        cd next && npm ci --no-audit --no-fund && npm run build && cd ..
+        rm -rf prev; [ -d app ] && mv app prev; mv next app
+        sudo systemctl restart chef-sara
+        sleep 2; systemctl is-active chef-sara'
 echo "Deployed. Check https://chef-sara.com"

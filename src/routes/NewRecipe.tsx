@@ -5,18 +5,18 @@ import SignInFirst from '../components/SignInFirst';
 import { getCurrentUser } from '../lib/users';
 
 export const route = {
-  preload: () => void getCurrentUser(),
+    preload: () => void getCurrentUser(),
 } satisfies RouteDefinition;
 
 export default function NewRecipe() {
-  const me = createMemo(() => getCurrentUser());
+    const me = createMemo(() => getCurrentUser());
 
-  return (
-    <Show when={me()} fallback={<SignInFirst what="add recipes" next="/recipe/new" />}>
-      <article>
-        <header><h2>New recipe</h2></header>
-        <RecipeForm />
-      </article>
-    </Show>
-  );
+    return (
+        <Show when={me()} fallback={<SignInFirst what="add recipes" next="/recipe/new" />}>
+            <article>
+                <header><h2>New recipe</h2></header>
+                <RecipeForm />
+            </article>
+        </Show>
+    );
 }
