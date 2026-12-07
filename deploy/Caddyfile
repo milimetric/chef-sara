@@ -4,6 +4,16 @@ chef-sara.com {
 	request_body {
 		max_size 10MB
 	}
+	header {
+		# HTTPS only, for a year (browsers remember; don't add this to a site that may need plain HTTP)
+		Strict-Transport-Security "max-age=31536000"
+		# no framing (clickjacking), no MIME guessing on uploaded photos, no full URLs to other sites
+		X-Frame-Options "DENY"
+		Content-Security-Policy "frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Via
+	}
 	reverse_proxy 127.0.0.1:3000
 }
 

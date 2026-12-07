@@ -17,6 +17,7 @@ const MAX_PHOTO_BYTES = 8 * 1024 * 1024; // the browser shrinks photos first; th
 // Newest first.
 export const getCookings = query(async (recipeId: number) => {
     'use server';
+    if (!Number.isSafeInteger(recipeId)) return [];
     const rows = await sql<Cooking[]>`
         SELECT id, created, comments, picture_exists FROM recipe_instance
          WHERE recipe_id = ${recipeId} ORDER BY created DESC

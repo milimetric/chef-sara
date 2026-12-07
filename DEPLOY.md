@@ -176,3 +176,16 @@ Roll back a bad deploy:
 Invite someone without the UI:
 
     ssh chef-sara sudo -u chef_sara psql chef_sara -c "insert into app_user (email) values ('friend@gmail.com')"
+
+After changing `deploy/Caddyfile` (asks deploy's password):
+
+    scp deploy/Caddyfile chef-sara:/tmp/Caddyfile
+    ssh -t chef-sara 'sudo caddy validate --adapter caddyfile --config /tmp/Caddyfile && sudo install -m 644 /tmp/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy'
+
+Automatic updates cover Ubuntu/Debian's own security fixes, not Node, Caddy or
+PostgreSQL from their own repositories. Weekly, run
+
+    scripts/update-server.sh
+
+It upgrades everything, restarts the app, checks the site answers and says if
+the droplet needs a reboot (`ssh -t chef-sara sudo reboot`).

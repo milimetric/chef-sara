@@ -90,6 +90,7 @@ export const getSearchIndex = query(async () => {
 }, 'search-index');
 
 async function loadRecipe(id: number, countView: boolean) {
+    if (!Number.isSafeInteger(id)) return null; // /recipe/details/abc
     const [recipe] = countView
         ? await sql<Omit<Recipe, 'ingredients' | 'references'>[]>`
                 UPDATE recipe SET view_count = view_count + 1

@@ -9,9 +9,18 @@ export const auth = new Hono();
 
 const shortLived = { httpOnly: true, secure: true, sameSite: 'Lax', path: '/auth', maxAge: 600 } as const;
 
-// only same-site paths, so the login can't be used to bounce people elsewhere
-const safeNext = (next: string | undefined) =>
-    next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
+// only same-site paths, so the login can't be used to bounce people elsewhere.
+// Parsed the way a browser would, since "/\evil.com" and "/<tab>/evil.com"
+// both lead off-site.
+const safeNext = (next: string | undefined) => {
+    if (!next) return '/';
+    try {
+        const url = new URL(next, 'https://same.site');
+        return url.origin === 'https://same.site' ? url.pathname + url.search + url.hash : '/';
+    } catch {
+        return '/';
+    }
+};
 
 auth.get('/login', (c) => {
     const { state, verifier } = newLoginRequest();

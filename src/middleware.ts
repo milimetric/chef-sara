@@ -16,8 +16,10 @@ type Env = { Bindings: { next: () => Promise<Response> } };
 const api = new Hono<Env>();
 
 api.get('/stored-images/instance/:id', async (c) => {
+    const id = Number(c.req.param('id'));
+    if (!Number.isSafeInteger(id)) return c.text('Not found', 404);
     const [row] = await sql<{ picture: Buffer | null }[]>`
-        SELECT picture FROM recipe_instance WHERE id = ${Number(c.req.param('id'))}
+        SELECT picture FROM recipe_instance WHERE id = ${id}
     `;
     if (!row?.picture) return c.text('Not found', 404);
     const png = row.picture[0] === 0x89;
