@@ -1,8 +1,15 @@
 import type { StartMiddleware } from '@solidjs/vite-plugin';
+import { configureServerErrors } from '@solidjs/web';
 import { Hono } from 'hono';
 import { sql } from './server/db';
 import { sessionUser } from './server/auth';
 import { auth } from './server/auth-routes';
+
+// Production builds show visitors only "Internal Server Error"; log the real
+// error (with what failed: render, server function or request) to the journal.
+configureServerErrors({
+    onError: (error, context) => console.error(`[${context.kind}]`, error),
+});
 
 type Env = { Bindings: { next: () => Promise<Response> } };
 
