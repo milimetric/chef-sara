@@ -1,0 +1,21 @@
+[Unit]
+Description=Chef Sara's Kitchen
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=chef_sara
+Group=chef_sara
+WorkingDirectory=/srv/chef-sara/app
+EnvironmentFile=/etc/chef-sara/env
+ExecStart=/usr/bin/node dist/server/node.js
+Restart=on-failure
+RestartSec=2
+# the app only reads files and talks to Postgres over its socket
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -12,6 +12,8 @@ Node >= 24
 
 Without DATABASE_URL it connects to `chef_sara` over the local Unix socket.
 
+Deploying to chef-sara.com: see [DEPLOY.md](DEPLOY.md).
+
 Layout: `src/routes` pages, `src/lib` server functions, `src/server` server-only
 code, `src/middleware.ts` Hono routes in front of Solid, `db/schema.sql` schema, `db/sql.ts` connection.
 

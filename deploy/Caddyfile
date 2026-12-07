@@ -1,0 +1,12 @@
+# Caddy gets and renews the HTTPS certificates itself, once DNS points here.
+chef-sara.com {
+	encode zstd gzip
+	request_body {
+		max_size 10MB
+	}
+	reverse_proxy 127.0.0.1:3000
+}
+
+www.chef-sara.com {
+	redir https://chef-sara.com{uri} permanent
+}

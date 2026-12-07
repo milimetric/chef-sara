@@ -1,0 +1,7 @@
+[Unit]
+Description=Dump the chef_sara database to /var/backups/chef-sara
+
+[Service]
+Type=oneshot
+User=chef_sara
+ExecStart=/usr/local/bin/chef-sara-backup
